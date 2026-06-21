@@ -1,0 +1,44 @@
+# Durable Postgres plus a three-node Redis cache for the autosuggest service.
+# The app shards prefixes across the Redis nodes via consistent hashing; each
+# node caps its memory and evicts LRU.
+services:
+  postgres:
+    image: postgres:16
+    container_name: autosuggest-pg
+    environment:
+      POSTGRES_USER: autosuggest
+      POSTGRES_PASSWORD: autosuggest
+      POSTGRES_DB: autosuggest
+    ports:
+      - "5434:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U autosuggest"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  cache-a:
+    image: redis:7
+    container_name: autosuggest-cache-a
+    command: ["redis-server", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    ports:
+      - "6400:6379"
+
+  cache-b:
+    image: redis:7
+    container_name: autosuggest-cache-b
+    command: ["redis-server", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    ports:
+      - "6401:6379"
+
+  cache-c:
+    image: redis:7
+    container_name: autosuggest-cache-c
+    command: ["redis-server", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    ports:
+      - "6402:6379"
+
+volumes:
+  pgdata:
