@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Autosuggest</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; font: 15px/1.5 system-ui, sans-serif;
+      background: #0f1115; color: #e6e8eb; display: flex; justify-content: center;
+      padding: 64px 16px;
+    }
+    .wrap { width: 100%; max-width: 640px; }
+    h1 { font-size: 20px; margin: 0 0 4px; }
+    .sub { color: #8b929c; margin: 0 0 24px; font-size: 13px; }
+    .box { position: relative; }
+    .row { display: flex; gap: 8px; }
+    input[type=text] {
+      flex: 1; padding: 12px 14px; font-size: 16px; border-radius: 10px;
+      border: 1px solid #2a2f3a; background: #161a21; color: inherit;
+    }
+    input:focus { outline: none; border-color: #4c8bf5; }
+    button {
+      padding: 0 18px; border: 0; border-radius: 10px; background: #4c8bf5;
+      color: #fff; font-weight: 600; cursor: pointer;
+    }
+    #dropdown {
+      position: absolute; left: 0; right: 0; margin-top: 6px; background: #161a21;
+      border: 1px solid #2a2f3a; border-radius: 10px; overflow: hidden;
+      display: none; z-index: 5;
+    }
+    .item { display: flex; justify-content: space-between; padding: 10px 14px; cursor: pointer; }
+    .item.active, .item:hover { background: #1f2530; }
+    .item .c { color: #8b929c; font-size: 12px; }
+    .meta { display: flex; gap: 10px; align-items: center; margin: 10px 2px 0; min-height: 20px; }
+    .badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #2a2f3a; color: #c3c9d2; }
+    .badge.hit { background: #173a26; color: #7ee2a8; }
+    .badge.miss { background: #3a2f17; color: #e2c27e; }
+    .status { color: #8b929c; font-size: 12px; }
+    .status.err { color: #ff8080; }
+    .answer { margin-top: 18px; padding: 12px 14px; background: #161a21; border-radius: 10px; display: none; }
+    .panel { margin-top: 32px; }
+    .panel h2 { font-size: 14px; color: #8b929c; text-transform: uppercase; letter-spacing: .05em; }
+    .trend { display: flex; justify-content: space-between; padding: 7px 2px; border-bottom: 1px solid #1c212b; }
+    .trend .s { color: #8b929c; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Autosuggest</h1>
+    <p class="sub">Type to see popular searches. Submit to record one.</p>
+
+    <div class="box">
+      <div class="row">
+        <input id="q" type="text" placeholder="Start typing…" autocomplete="off" />
+        <button id="go">Search</button>
+      </div>
+      <div id="dropdown"></div>
+    </div>
+
+    <div class="meta">
+      <label><input type="radio" name="rank" value="recent" checked /> recent</label>
+      <label><input type="radio" name="rank" value="popular" /> popular</label>
+      <span id="source" class="badge">—</span>
+      <span id="status" class="status"></span>
+    </div>
+
+    <div id="answer" class="answer"></div>
+
+    <div class="panel">
+      <h2>Trending</h2>
+      <div id="trending"></div>
+    </div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
